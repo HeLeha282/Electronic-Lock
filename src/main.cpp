@@ -92,11 +92,13 @@ void loop()
   {
     doorIsClose = true;
     digitalWrite(led_pin, HIGH);
+    digitalWrite(relay_module_pin, LOW);
   }
   else
   {
     i = 0;
     doorIsClose = false;
+    digitalWrite(relay_module_pin, HIGH);
     digitalWrite(led_pin, LOW);
   }
 
