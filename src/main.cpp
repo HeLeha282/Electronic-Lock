@@ -1,9 +1,17 @@
 #include <Arduino.h>
 
+// для вокви
+//  #define btn1_pin 26
+//  #define btn2_pin 33
+//  #define btn3_pin 25
+//  #define btn4_pin 32
+
+// для реальной esp
 #define btn1_pin 26
-#define btn2_pin 33
-#define btn3_pin 25
+#define btn2_pin 25
+#define btn3_pin 33
 #define btn4_pin 32
+
 #define photoresistor_pin 27
 #define relay_module_pin 5
 
@@ -18,11 +26,18 @@ void setup()
   arr[1] = 100;
   arr[2] = 100;
   arr[3] = 100;
-  Serial.begin(115200);
-  pinMode(btn1_pin, INPUT_PULLDOWN);
-  pinMode(btn2_pin, INPUT_PULLDOWN);
-  pinMode(btn3_pin, INPUT_PULLDOWN);
-  pinMode(btn4_pin, INPUT_PULLDOWN);
+  Serial.begin(9600);
+  // для вокви
+  //  pinMode(btn1_pin, INPUT_PULLDOWN);
+  //  pinMode(btn2_pin, INPUT_PULLDOWN);
+  //  pinMode(btn3_pin, INPUT_PULLDOWN);
+  //  pinMode(btn4_pin, INPUT_PULLDOWN);
+
+  // для реальной esp
+  pinMode(btn1_pin, INPUT);
+  pinMode(btn2_pin, INPUT);
+  pinMode(btn3_pin, INPUT);
+  pinMode(btn4_pin, INPUT);
   pinMode(relay_module_pin, OUTPUT);
   // put your setup code here, to run once:
   pinMode(led_pin, OUTPUT);
@@ -88,7 +103,7 @@ void loop()
   // Serial.println(voltage);
   // delay(2000);
 
-  if (voltage > 3) // темно
+  if (voltage > 1) // темно
   {
     doorIsClose = true;
     digitalWrite(led_pin, HIGH);
@@ -109,30 +124,57 @@ void loop()
     int buttonState3 = digitalRead(btn3_pin);
     int buttonState4 = digitalRead(btn4_pin); // возможно нужно обрабатывать дребезг
 
-    if (buttonState1 == HIGH)
+    // для реально esp
+    if (buttonState1 == LOW)
     {
       arr[i] = 1;
       i++;
-      delay(130);
+      delay(200);
     }
-    if (buttonState2 == HIGH)
+    if (buttonState2 == LOW)
     {
       arr[i] = 2;
       i++;
-      delay(130);
+      delay(200);
     }
-    if (buttonState3 == HIGH)
+    if (buttonState3 == LOW)
     {
       arr[i] = 3;
       i++;
-      delay(130);
+      delay(200);
     }
-    if (buttonState4 == HIGH)
+    if (buttonState4 == LOW)
     {
       arr[i] = 4;
       i++;
-      delay(130);
+      delay(200);
     }
+
+    // ДЛЯ ВОКВИ
+    // if (buttonState1 == HIGH)
+    // {
+    //   arr[i] = 1;
+    //   i++;
+    //   delay(130);
+    // }
+    // if (buttonState2 == HIGH)
+    // {
+    //   arr[i] = 2;
+    //   i++;
+    //   delay(130);
+    // }
+    // if (buttonState3 == HIGH)
+    // {
+    //   arr[i] = 3;
+    //   i++;
+    //   delay(130);
+    // }
+    // if (buttonState4 == HIGH)
+    // {
+    //   arr[i] = 4;
+    //   i++;
+    //   delay(130);
+    // }
 
     if (i == 4)
     {
